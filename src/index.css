@@ -1,0 +1,107 @@
+/*
+  index.css
+  ─────────
+  サイト全体のデザイントークンと基礎スタイル。
+  「喫茶 React」は、昭和の純喫茶をモチーフにした
+  深いブラウン × 生成り × 朱色のコンパクトな配色でまとめています。
+*/
+
+:root {
+  /* ─── カラートークン ─── */
+  --color-bg: #f3ebdc;          /* 生成り（紙のような背景） */
+  --color-bg-panel: #fffcf6;    /* メニュー札の紙色 */
+  --color-ink: #36281f;         /* 焙煎したコーヒー豆のような濃茶（本文） */
+  --color-ink-soft: #6b5849;    /* やわらかい茶色（補助テキスト） */
+  --color-accent: #ac3f25;      /* 朱色（差し色・CTA） */
+  --color-accent-soft: #d97b4f; /* 朱色の明るいバリエーション */
+  --color-accent-deep: #7d2c18; /* 朱色の濃いバリエーション（hover等） */
+  --color-line: #d8c8ac;        /* 罫線・区切り */
+  --color-line-soft: #e6dac3;   /* より淡い罫線 */
+  --color-gold: #a9863f;        /* 真鍮・金具をイメージしたアクセント */
+  --color-success: #5c7a4f;     /* 緑（在庫・追加完了など） */
+
+  /* ─── タイポグラフィ ─── */
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+
+  /* ─── レイアウト ─── */
+  --radius-card: 3px;
+  --shadow-card:
+    0 1px 2px rgba(54, 40, 31, 0.06),
+    0 6px 16px -6px rgba(54, 40, 31, 0.18);
+  --shadow-card-hover:
+    0 2px 4px rgba(54, 40, 31, 0.08),
+    0 14px 28px -10px rgba(54, 40, 31, 0.24);
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 1px 3px rgba(54, 40, 31, 0.08);
+  --max-width: 960px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(54, 40, 31, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+a {
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
